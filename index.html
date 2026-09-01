@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HSK4 Chapter Flashcards</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f4f4f9;
+      margin: 0;
+      padding: 1.5rem;
+      box-sizing: border-box;
+    }
+    .card-container {
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+      text-align: center;
+      width: 100%;
+      max-width: 720px;
+    }
+    .controls-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .controls-top-row, .controls-action-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .chapter-select {
+      flex: 1;
+      min-width: 200px;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 2px solid #ccc;
+      font-size: 1.1rem;
+      font-weight: bold;
+    }
+    .btn-mode {
+      background-color: #17a2b8;
+      font-size: 0.95rem;
+      white-space: nowrap;
+    }
+    .btn-mode:hover {
+      background-color: #138496;
+    }
+    .hanzi {
+      font-size: 4.5rem;
+      font-weight: bold;
+      margin: 0.5rem 0 0 0;
+      color: #222;
+      line-height: 1.1;
+    }
+    .pinyin-box {
+      margin-top: 1.5rem;
+      margin-bottom: 1.5rem;
+      min-height: 3.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+    }
+    .pinyin {
+      font-size: 1.8rem;
+      color: #555;
+      font-weight: 500;
+    }
+    .translation {
+      font-size: 1.3rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .english { color: #0056b3; font-weight: bold; }
+    .czech { color: #1e7e34; font-weight: bold; }
+    
+    .sentences-wrapper {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .sentence-box {
+      background-color: #f8f9fa;
+      padding: 1.2rem 1.4rem;
+      border-radius: 10px;
+      border-left: 6px solid #007bff;
+      text-align: left;
+    }
+    
+    .sentence-zh { 
+      font-weight: 700; 
+      color: #111; 
+      font-size: 1.8rem; 
+      line-height: 1.4;
+      margin-bottom: 0.4rem;
+    }
+    .sentence-py { 
+      color: #444; 
+      font-size: 1.25rem; 
+      margin: 0.4rem 0; 
+      font-weight: 500;
+    }
+    .sentence-trans { 
+      margin-top: 0.8rem; 
+      padding-top: 0.8rem; 
+      border-top: 2px dashed #ccc; 
+    }
+    .sentence-en { color: #0056b3; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .sentence-cz { color: #1e7e34; font-size: 1.15rem; font-weight: 600; }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hidden { display: none !important; }
+    
+    .btn-group {
+      margin-top: 2rem;
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 0.8rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      background-color: #007bff;
+      color: white;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s, transform 0.1s;
+    }
+    button:hover { background-color: #0056b3; }
+    button:active { transform: scale(0.98); }
+    
+    .btn-subtle {
+      background-color: #6c757d;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 6px;
+    }
+    .btn-subtle:hover { background-color: #5a6268; }
+  </style>
+</head>
+<body>
+
+<div class="card-container">
+  <div class="controls-header">
+    <div class="controls-top-row">
+      <select id="chapterSelect" class="chapter-select" onchange="changeChapter()">
+        <option value="all">All Chapters (1–5)</option>
+        <option value="1">Chapter 1: 爱情 (Love & Marriage)</option>
+        <option value="2">Chapter 2: 友谊 (Friendship)</option>
+        <option value="3">Chapter 3: 经理对我印象很好 (Interview)</option>
+        <option value="4">Chapter 4: 不要太急着赚钱 (Work & Success)</option>
+        <option value="5">Chapter 5: 买对的不买贵的 (Shopping)</option>
+      </select>
+      <button class="btn-mode" id="orderModeBtn" onclick="toggleOrderMode()">Order: Random</button>
+    </div>
+    
+    <!-- Top Action Buttons -->
+    <div class="controls-action-row">
+      <button onclick="toggleAnswer()">Show Answer</button>
+      <button onclick="nextCard()">Next Word</button>
+    </div>
+  </div>
+
+  <div class="hanzi" id="hanzi">---</div>
+  
+  <div class="pinyin-box">
+    <div class="pinyin hidden" id="pinyin">---</div>
+    <button class="btn-subtle" id="wordPinyinBtn" onclick="toggleWordPinyin()">Show Word Pinyin</button>
+  </div>
+  
+  <div class="translation hidden" id="translation">
+    <div class="english" id="english">---</div>
+    <div class="czech" id="czech">---</div>
+    
+    <div class="sentences-wrapper" id="sentencesContainer">
+      <!-- Sentences render here -->
+    </div>
+  </div>
+  
+  <!-- Bottom Action Buttons -->
+  <div class="btn-group">
+    <button onclick="toggleAnswer()">Show Answer</button>
+    <button onclick="nextCard()">Next Word</button>
+  </div>
+</div>
+
+<script>
+  const hsk4Data = [
+    // ==========================================
+    // CHAPTER 1: 爱情 (Love & Marriage)
+    // ==========================================
+    {
+      chapter: 1,
+      hanzi: "结婚",
+      pinyin: "jié hūn",
+      english: "to marry / to get married",
+      czech: "vdať sa / oženit se / vzít se",
+      sentences: [
+        {
+          zh: "我们打算明年结婚。",
+          py: "Wǒmen dǎsuàn míngnián jiéhūn.",
+          en: "We plan to get married next year.",
+          cz: "Plánujeme se příští rok vzít."
+        },
+        {
+          zh: "他们结婚已经十年了，感情一直很好。",
+          py: "Tāmen jiéhūn yǐjīng shí nián le, gǎnqíng yìzhí hěn hǎo.",
+          en: "They have been married for ten years and have always had a great relationship.",
+          cz: "Jsou svoji už deset let a stále mají velmi dobrý vztah."
+        },
+        {
+          zh: "结婚是人生的重要决定。",
+          py: "Jiéhūn shì rénshēng de zhòngyào juédìng.",
+          en: "Getting married is an important life decision.",
+          cz: "Svatba je důležité životní rozhodnutí."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "法律",
+      pinyin: "fǎ lǜ",
+      english: "law / legal",
+      czech: "právo / zákon",
+      sentences: [
+        {
+          zh: "我和我丈夫是在法律事务所认识的。",
+          py: "Wǒ hé wǒ zhàngfu shì zài fǎlǜ shìwùsuǒ rènshi de.",
+          en: "My husband and I met at a law firm.",
+          cz: "Já a můj manžel jsme se seznámili v právnické kanceláři."
+        },
+        {
+          zh: "每个人都必须遵守国家的法律。",
+          py: "Měi gè rén dōu bìxū zūnshǒu guójiā de fǎlǜ.",
+          en: "Everyone must obey the laws of the country.",
+          cz: "Každý musí dodržovat zákony dané země."
+        },
+        {
+          zh: "他在大学学习法律专业。",
+          py: "Tā zài dàxué xuéxí fǎlǜ zhuānyè.",
+          en: "He is studying law at university.",
+          cz: "Na univerzitě studuje obor právo."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "俩",
+      pinyin: "liǎ",
+      english: "two / both",
+      czech: "oba / dva",
+      sentences: [
+        {
+          zh: "他们俩性格差不多，感情很好。",
+          py: "Tāmen liǎ xìnggé chàbuduō, gǎnqíng hěn hǎo.",
+          en: "The two of them have similar personalities and get along well.",
+          cz: "Ti dva mají podobnou povahu a vycházejí spolu velmi dobře."
+        },
+        {
+          zh: "我们俩认识快十年了。",
+          py: "Wǒmen liǎ rènshi kuài shí nián le.",
+          en: "The two of us have known each other for nearly ten years.",
+          cz: "My dva se známe téměř deset let."
+        },
+        {
+          zh: "这件事情你最好跟他们俩商量一下。",
+          py: "Zhè jiàn shìqing nǐ zuìhǎo gēn tāmen liǎ shāngliang yíxià.",
+          en: "You'd better discuss this matter with the two of them.",
+          cz: "Tuto záležitost bys měl raději projednat s nimi dvěma."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "印象",
+      pinyin: "yìn xiàng",
+      english: "impression",
+      czech: "dojem",
+      sentences: [
+        {
+          zh: "张经理给我留下了很深的印象。",
+          py: "Zhāng jīnglǐ gěi wǒ liú xià le hěn shēn de yìnxiàng.",
+          en: "Manager Zhang left a deep impression on me.",
+          cz: "Manažer Zhang na mě zanechal hluboký dojem."
+        },
+        {
+          zh: "你对这个城市的第一印象怎么样？",
+          py: "Nǐ duì zhè gè chéngshì de dì-yī yìnxiàng zěnmeyàng?",
+          en: "What is your first impression of this city?",
+          cz: "Jaký je tvojí první dojem z tohoto města?"
+        },
+        {
+          zh: "我对他的名字没什么印象了。",
+          py: "Wǒ duì tā de míngzi méi shénme yìnxiàng le.",
+          en: "I don't have much of an impression of his name anymore.",
+          cz: "Na jeho jméno si už moc nevzpomínám."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "深",
+      pinyin: "shēn",
+      english: "deep / dark (color)",
+      czech: "hluboký / tmavý",
+      sentences: [
+        {
+          zh: "他对这本书的印象很深。",
+          py: "Tā duì zhè běn shū de yìnxiàng hěn shēn.",
+          en: "He has a deep impression of this book.",
+          cz: "Tato kniha na něj udělala hluboký dojem."
+        },
+        {
+          zh: "这河水很深，游泳时要小心。",
+          py: "Zhè héshuǐ hěn shēn, yóuyǒng shí yào xiǎoxīn.",
+          en: "The river water is very deep, be careful when swimming.",
+          cz: "Voda v řece je velmi hluboká, při plavání buďte opatrní."
+        },
+        {
+          zh: "我比较喜欢深蓝色的衣服。",
+          py: "Wǒ bǐjiào xǐhuan shēnlánsè de yīfu.",
+          en: "I prefer dark blue clothes.",
+          cz: "Mám raději tmavě modré oblečení."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "熟悉",
+      pinyin: "shú xī",
+      english: "to be familiar with / know well",
+      czech: "být obeznámen s / dobře znát",
+      sentences: [
+        {
+          zh: "我们俩是在同一个公司熟悉起来的。",
+          py: "Wǒmen liǎ shì zài tóng yí gè gōngsī shúxī qǐlái de.",
+          en: "The two of us got to know each other at the same company.",
+          cz: "My dva jsme se seznámili ve stejné firmě."
+        },
+        {
+          zh: "我刚来这里，对路况还不熟悉。",
+          py: "Wǒ gāng lái zhèlǐ, duì lùkuàng hái bù shúxī.",
+          en: "I just arrived here, I'm not familiar with the road conditions yet.",
+          cz: "Právě jsem přijel, ještě neznám zdejší silnice."
+        },
+        {
+          zh: "你们俩看起来很熟悉，是老朋友吗？",
+          py: "Nǐmen liǎ kàn qǐlái hěn shúxī, shì lǎo péngyou ma?",
+          en: "You two seem very familiar, are you old friends?",
+          cz: "Vypadáte, že se dobře znáte, jste staré přátelé?"
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "不仅",
+      pinyin: "bù jǐn",
+      english: "not only",
+      czech: "nejen",
+      sentences: [
+        {
+          zh: "他不仅聪明，而且非常努力。",
+          py: "Tā bùjǐn cōngmíng, érqiě fēicháng nǔlì.",
+          en: "He is not only smart, but also very hardworking.",
+          cz: "Je nejen chytrý, ale také velmi pilný."
+        },
+        {
+          zh: "这座城市不仅美丽，还很有历史。",
+          py: "Zhè zuò chéngshì bùjǐn měilì, hái hěn yǒu lìshǐ.",
+          en: "This city is not only beautiful, but also rich in history.",
+          cz: "Toto město je nejen krásné, ale má také bohatou historii."
+        },
+        {
+          zh: "不仅是我，大家都有同感。",
+          py: "Bùjǐn shì wǒ, dàjiā dōu yǒu tónggǎn.",
+          en: "Not only me, everyone feels the same way.",
+          cz: "Nejen já, všichni to cítí stejně."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "性格",
+      pinyin: "xìng gé",
+      english: "personality / character",
+      czech: "povaha / charakter",
+      sentences: [
+        {
+          zh: "她的性格非常开朗，喜欢交朋友。",
+          py: "Tā de xìnggé fēicháng kāilǎng, xǐhuan jiāo péngyou.",
+          en: "Her personality is very cheerful, she likes making friends.",
+          cz: "Její povaha je velmi veselá, ráda si nachází přátele."
+        },
+        {
+          zh: "我们俩的性格很合得来。",
+          py: "Wǒmen liǎ de xìnggé hěn hédélái.",
+          en: "Our personalities get along very well.",
+          cz: "Naše povahy k sobě velmi dobře pasují."
+        },
+        {
+          zh: "找对象时，性格比外表更重要。",
+          py: "Zhǎo duìxiàng shí, xìnggé bǐ wàibiǎo gèng zhòngyào.",
+          en: "When looking for a partner, personality is more important than appearance.",
+          cz: "Při hledání partnera je povaha důležitější než vzhled."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "开玩笑",
+      pinyin: "kāi wán xiào",
+      english: "to joke / to be kidding",
+      czech: "dělat si legraci / žertovat",
+      sentences: [
+        {
+          zh: "别生气，我只是跟你开玩笑呢。",
+          py: "Bié shēngqì, wǒ zhǐshì gēn nǐ kāi wánxiào ne.",
+          en: "Don't be angry, I was just kidding with you.",
+          cz: "Nezlob se, jen jsem si dělat legraci."
+        },
+        {
+          zh: "他很幽默，经常开玩笑。",
+          py: "Tā hěn yōumò, jīngcháng kāi wánxiào.",
+          en: "He is very humorous and often makes jokes.",
+          cz: "Je velmi vtipný a často žertuje."
+        },
+        {
+          zh: "在正式场合，不要随意开玩笑。",
+          py: "Zài zhèngshì chǎnghé, bú yào suíyì kāi wánxiào.",
+          en: "In formal occasions, do not joke around casually.",
+          cz: "Na formálních událostech byste neměli jen tak žertovat."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "从来",
+      pinyin: "cóng lái",
+      english: "always / from the beginning (usually with negative)",
+      czech: "vždy / nikdy (ve záporu)",
+      sentences: [
+        {
+          zh: "他做事从来都很认真。",
+          py: "Tā zuòshì cónglái dōu hěn rènzhēn.",
+          en: "He has always been serious about his work.",
+          cz: "Ke své práci přistupoval vždy zodpovědně."
+        },
+        {
+          zh: "我从来没有去过中国。",
+          py: "Wǒ cónglái méiyǒu qù guo Zhōngguó.",
+          en: "I have never been to China.",
+          cz: "Nikdy jsem nebyl v Číně."
+        },
+        {
+          zh: "她从来不迟到，总是按时到达。",
+          py: "Tā cónglái bù chídào, zǒngshì ànshí dàodá.",
+          en: "She never arrives late, always arriving on time.",
+          cz: "Nikdy nechodí pozdě, vždy dorazí včas."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "最好",
+      pinyin: "zuì hǎo",
+      english: "best / had better",
+      czech: "nejlepší / měl by raději",
+      sentences: [
+        {
+          zh: "外面下雨了，你最好带上一把伞。",
+          py: "Wàimiàn xià yǔ le, nǐ zuìhǎo dài shàng yì bǎ sǎn.",
+          en: "It's raining outside, you had better bring an umbrella.",
+          cz: "Venku prší, měl bys s sebou raději vzít deštník."
+        },
+        {
+          zh: "这是我听过的最好的音乐。",
+          py: "Zhè shì wǒ tīng guo de zuì hǎo de yīnyuè.",
+          en: "This is the best music I have ever heard.",
+          cz: "To je nejlepší hudba, jakou jsem kdy slyšel."
+        },
+        {
+          zh: "身体不舒服的话，最好去医院看看。",
+          py: "Shēntǐ bù shūfu de huà, zuìhǎo qù yīyuàn kànkan.",
+          en: "If you feel unwell, it's best to see a doctor at the hospital.",
+          cz: "Pokud se necítíš dobře, měl bys raději jít k lékaři."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "共同",
+      pinyin: "gòng tóng",
+      english: "common / together",
+      czech: "společný / společně",
+      sentences: [
+        {
+          zh: "夫妻之间应该有共同的兴趣爱好。",
+          py: "Fūqī zhījiān yīnggāi yǒu gòngtóng de xìngqù àihào.",
+          en: "Husband and wife should have common interests and hobbies.",
+          cz: "Manželé by měli mít společné zájmy a koníčky."
+        },
+        {
+          zh: "经过共同努力，我们终于完成了任务。",
+          py: "Jīngguò gòngtóng nǔlì, wǒmen zhōngyú wánchéng le rènwu.",
+          en: "Through joint efforts, we finally completed the task.",
+          cz: "Díky společnému úsilí jsme úkol nakonec dokončili."
+        },
+        {
+          zh: "保护环境是我们共同的责任。",
+          py: "Bǎohù huánjìng shì wǒmen gòngtóng de zérèn.",
+          en: "Protecting the environment is our common responsibility.",
+          cz: "Ochrana životního prostředí je naší společnou odpovědností."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "适合",
+      pinyin: "shì hé",
+      english: "suitable / to suit",
+      czech: "hodit se / vyhovovat",
+      sentences: [
+        {
+          zh: "这件红色的衣服非常适合你。",
+          py: "Zhè jiàn hóngsè de yīfu fēicháng shìhé nǐ.",
+          en: "This red dress suits you very well.",
+          cz: "Tyto červené šaty ti velmi sluší / vyhovují."
+        },
+        {
+          zh: "我不确定自己是否适合这份工作。",
+          py: "Wǒ bù quèdìng zìjǐ shìfǒu shìhé zhè fèn gōngzuò.",
+          en: "I am not sure if I am suitable for this job.",
+          cz: "Nejsem si jistý, zda se na tuto práci hodím."
+        },
+        {
+          zh: "找到适合自己的学习方法很重要。",
+          py: "Zhǎodào shìhé zìjǐ de xuéxí fāngfǎ hěn zhòngyào.",
+          en: "Finding a learning method that suits you is very important.",
+          cz: "Je velmi důležité najít způsob studia, který vám vyhovuje."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "幸福",
+      pinyin: "xìng fú",
+      english: "happiness / happy",
+      czech: "štěstí / šťastný",
+      sentences: [
+        {
+          zh: "看到他们生活得这么幸福，我也很高兴。",
+          py: "Kàndào tāmen shēnghuó de zhème xìngfú, wǒ yě hěn gāoxìng.",
+          en: "Seeing them living so happily makes me happy too.",
+          cz: "Když vidím, jak šťastně žijí, mám také radost."
+        },
+        {
+          zh: "祝你们新婚快乐，一生幸福！",
+          py: "Zhù nǐmen xīnhūn kuàilè, yìshēng xìngfú!",
+          en: "Wishing you a happy wedding and a lifetime of happiness!",
+          cz: "Přeji vám krásnou svatbu a život plný štěstí!"
+        },
+        {
+          zh: "简单的生活也可以很幸福。",
+          py: "Jiǎndān de shēnghuó yě kěyǐ hěn xìngfú.",
+          en: "A simple life can also be very happy.",
+          cz: "I jednoduchý život může být velmi šťastný."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "生活",
+      pinyin: "shēng huó",
+      english: "life / to live",
+      czech: "život / žít",
+      sentences: [
+        {
+          zh: "我已经习惯了这里的日常生活。",
+          py: "Wǒ yǐjīng xíguàn le zhèlǐ de rìcháng shēnghuó.",
+          en: "I have already gotten used to daily life here.",
+          cz: "Už jsem si zvykl na zdejší každodenní život."
+        },
+        {
+          zh: "他希望在农村过平静的生活。",
+          py: "Tā xīwàng zài nóngcūn guò píngjìng de shēnghuó.",
+          en: "He hopes to live a peaceful life in the countryside.",
+          cz: "Doufá, že bude žít klidný život na venkově."
+        },
+        {
+          zh: "科学技术改变了我们的生活方式。",
+          py: "Kēxué jìshù gǎibiàn le wǒmen de shēnghuó fāngshì.",
+          en: "Science and technology have changed our way of life.",
+          cz: "Věda a technologie změnily náš způsob života."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "刚",
+      pinyin: "gāng",
+      english: "just now / barely",
+      czech: "právě / zrovna",
+      sentences: [
+        {
+          zh: "我刚到家，电话就响了。",
+          py: "Wǒ gāng dào jiā, diànhuà jiù xiǎng le.",
+          en: "I just got home when the phone rang.",
+          cz: "Právě jsem dorazil domů, když zazvonil telefon."
+        },
+        {
+          zh: "他刚从大学毕业，正在找工作。",
+          py: "Tā gāng cóng dàxué bìyè, zhèngzài zhǎo gōngzuò.",
+          en: "He just graduated from university and is looking for a job.",
+          cz: "Právě promoval na univerzitě a hledá práci."
+        },
+        {
+          zh: "这道菜刚做出来，趁热吃吧。",
+          py: "Zhè dào cài gāng zuò chūlái, chèn rè chī ba.",
+          en: "This dish was just made, eat it while it's hot.",
+          cz: "Toto jídlo bylo právě uvařeno, sněz ho, dokud je teplé."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "浪漫",
+      pinyin: "làng màn",
+      english: "romantic",
+      czech: "romantický",
+      sentences: [
+        {
+          zh: "情人节那天他送了我玫瑰花，太浪漫了。",
+          py: "Qíngrénjié nà tiān tā sòng le wǒ méiguīhuā, tài làngmàn le.",
+          en: "He gave me roses on Valentine's Day, it was so romantic.",
+          cz: "Na Valentýna mi dal růže, bylo to tak romantické."
+        },
+        {
+          zh: "浪漫不能当饭吃，生活需要面对现实。",
+          py: "Làngmàn bù néng dāng fàn chī, shēnghuó xūyào miànduì xiànshí.",
+          en: "Romance can't pay the bills; life requires facing reality.",
+          cz: "Z romantiky se nenajíte, život vyžaduje čelit realitě."
+        },
+        {
+          zh: "他们去海边度过了一个浪漫的周末。",
+          py: "Tāmen qù hǎibiān dùguò le yí gè làngmàn de zhōumò.",
+          en: "They went to the seaside and spent a romantic weekend.",
+          cz: "Jeli k moři a strávili tam romantický víkend."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "够",
+      pinyin: "gòu",
+      english: "enough / sufficient",
+      czech: "dost / dostatečný",
+      sentences: [
+        {
+          zh: "这些食物够我们吃三天了。",
+          py: "Zhèxiē shíwù gòu wǒmen chī sān tiān le.",
+          en: "This food is enough for us to eat for three days.",
+          cz: "Toto jídlo nám vystačí na tři dny."
+        },
+        {
+          zh: "我的钱不够买这台电脑。",
+          py: "Wǒ de qián bú gòu mǎi zhè tái diànnǎo.",
+          en: "My money is not enough to buy this computer.",
+          cz: "Nemám dost peněz na nákup tohoto počítače."
+        },
+        {
+          zh: "今天工作太累了，我睡得不够。",
+          py: "Jīntiān gōngzuò tài lèi le, wǒ shuì de bú gòu.",
+          en: "I'm exhausted from work today; I didn't get enough sleep.",
+          cz: "Dnes jsem z práce moc unavený, málo jsem spal."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "缺点",
+      pinyin: "quē diǎn",
+      english: "weak point / shortcoming / fault",
+      czech: "nedostatek / slabina / chyba",
+      sentences: [
+        {
+          zh: "每个人都有缺点，没有人是完美的。",
+          py: "Měi gè rén dōu yǒu quēdiǎn, méiyǒu rén shì wánměi de.",
+          en: "Everyone has shortcomings; no one is perfect.",
+          cz: "Každý má své nedostatky, nikdo není dokonalý."
+        },
+        {
+          zh: "我们要学会接受对方的缺点。",
+          py: "Wǒmen yào xuéhuì jiēshòu duìfāng de quēdiǎn.",
+          en: "We need to learn to accept the other person's shortcomings.",
+          cz: "Musíme se naučit přijímat nedostatky toho druhého."
+        },
+        {
+          zh: "这台机器唯一的缺点就是太重了。",
+          py: "Zhè tái jīqì wéiyī de quēdiǎn jiùshì tài zhòng le.",
+          en: "The only shortcoming of this machine is that it is too heavy.",
+          cz: "Jedinou nevýhodou tohoto stroje je, že je příliš těžký."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "接受",
+      pinyin: "jiē shòu",
+      english: "to accept / to receive",
+      czech: "přijmout / akceptovat",
+      sentences: [
+        {
+          zh: "经过考虑，他决定接受这份邀请。",
+          py: "Jīngguò kǎolǜ, tā juédìng jiēshòu zhè fèn yāoqǐng.",
+          en: "After consideration, he decided to accept this invitation.",
+          cz: "Po zvážení se rozhodl toto pozvání přijmout."
+        },
+        {
+          zh: "两个人在一起要互相接受对方的脾气。",
+          py: "Liǎng gè rén zài yìqǐ yào hùxiāng jiēshòu duìfāng de píqi.",
+          en: "When two people are together, they must mutually accept each other's temper.",
+          cz: "Když jsou dva lidé spolu, musí si navzájem akceptovat své povahy."
+        },
+        {
+          zh: "我很痛快地接受了他的建议。",
+          py: "Wǒ hěn tòngkuai de jiēshòu le tā de jiànyì.",
+          en: "I readily accepted his suggestion.",
+          cz: "Ochotně jsem přijal jeho návrh."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "羡慕",
+      pinyin: "xiàn mù",
+      english: "to admire / to envy",
+      czech: "závidět / obdivovat",
+      sentences: [
+        {
+          zh: "我很羡慕他们俩的感情。",
+          py: "Wǒ hěn xiànmù tāmen liǎ de gǎnqíng.",
+          en: "I really admire / envy the relationship between the two of them.",
+          cz: "Moc obdivuji / závidím jejich vzájemný vztah."
+        },
+        {
+          zh: "大家都羡慕他能找到这么好的工作。",
+          py: "Dàjiā dōu xiànmù tā néng zhǎodào zhème hǎo de gōngzuò.",
+          en: "Everyone envies that he could find such a good job.",
+          cz: "Všichni mu závidí, že dokázal najít tak dobrou práci."
+        },
+        {
+          zh: "与其羡慕别人，不如自己努力。",
+          py: "Yǔqí xiànmù biérén, bùrú zìjǐ nǔlì.",
+          en: "Rather than envying others, it's better to work hard yourself.",
+          cz: "Než závidět druhým, je lepší sám tvrdě pracovat."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "爱情",
+      pinyin: "ài qíng",
+      english: "romantic love",
+      czech: "láska (romantická)",
+      sentences: [
+        {
+          zh: "真实的爱情需要用时间来证明。",
+          py: "Zhēnshí de àiqíng xūyào yòng shíjiān lái zhèngmíng.",
+          en: "True love needs time to prove itself.",
+          cz: "Skutečná láska potřebuje čas, aby se prokázala."
+        },
+        {
+          zh: "他们俩的爱情故事非常感人。",
+          py: "Tāmen liǎ de àiqíng gùshi fēicháng gǎnrén.",
+          en: "Their love story is very moving.",
+          cz: "Jejich milostný příběh je velmi dojemný."
+        },
+        {
+          zh: "浪漫是爱情的一部分，但不是全部。",
+          py: "Làngmàn shì àiqíng de yí bùfen, dàn bú shì quánbù.",
+          en: "Romance is a part of love, but not all of it.",
+          cz: "Romantika je součástí lásky, ale ne vším."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "祝",
+      pinyin: "zhù",
+      english: "to wish / to express good wishes",
+      czech: "přát / popřát",
+      sentences: [
+        {
+          zh: "祝你生日快乐！",
+          py: "Zhù nǐ shēngrì kuàilè!",
+          en: "Wish you a happy birthday!",
+          cz: "Přeji ti všechno nejlepší k narozeninám!"
+        },
+        {
+          zh: "祝你们新婚快乐，一生幸福！",
+          py: "Zhù nǐmen xīnhūn kuàilè, yìshēng xìngfú!",
+          en: "Wishing you a happy wedding and a lifetime of happiness!",
+          cz: "Přeji vám krásnou svatbu a život plný štěstí!"
+        },
+        {
+          zh: "我祝大家工作顺利。",
+          py: "Wǒ zhù dàjiā gōngzuò shùnlì.",
+          en: "I wish everyone all the best in their work.",
+          cz: "Přeji všem, ať se jim v práci daří."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "挺",
+      pinyin: "tǐng",
+      english: "quite / pretty / rather",
+      czech: "docela / docela dost",
+      sentences: [
+        {
+          zh: "他们俩聊得挺好的。",
+          py: "Tāmen liǎ liáo de tǐng hǎo de.",
+          en: "The two of them talked pretty well.",
+          cz: "Ti dva si docela dobře popovídali."
+        },
+        {
+          zh: "今天天气挺冷，你多穿点儿衣服。",
+          py: "Jīntiān tiānqì tǐng lěng, nǐ duō chuān diǎnr yīfu.",
+          en: "It's quite cold today, put on more clothes.",
+          cz: "Dnes je docela zima, víc se oblékni."
+        },
+        {
+          zh: "这份工作虽然辛苦，但是挺有意思的。",
+          py: "Zhè fèn gōngzuò suīrán xīnkǔ, dànshì tǐng yǒu yìsi de.",
+          en: "Although this job is hard, it is quite interesting.",
+          cz: "Tato práce je sice náročná, ale je docela zajímavá."
+        }
+      ]
+    }
+  ];
+
+  let activePool = [...hsk4Data];
+  let currentIndex = 0;
+  let isRandomOrder = true;
+
+  function filterWords() {
+    const selectedChapter = document.getElementById("chapterSelect").value;
+    if (selectedChapter === "all") {
+      activePool = [...hsk4Data];
+    } else {
+      activePool = hsk4Data.filter(word => word.chapter === parseInt(selectedChapter));
+    }
+    currentIndex = 0;
+  }
+
+  function changeChapter() {
+    filterWords();
+    loadCard();
+  }
+
+  function toggleOrderMode() {
+    isRandomOrder = !isRandomOrder;
+    const btn = document.getElementById("orderModeBtn");
+    btn.innerText = isRandomOrder ? "Order: Random" : "Order: Sequential";
+  }
+
+  function toggleWordPinyin() {
+    const pinyinEl = document.getElementById("pinyin");
+    const btn = document.getElementById("wordPinyinBtn");
+    const isHidden = pinyinEl.classList.contains("hidden");
+    
+    if (isHidden) {
+      pinyinEl.classList.remove("hidden");
+      btn.innerText = "Hide Word Pinyin";
+    } else {
+      pinyinEl.classList.add("hidden");
+      btn.innerText = "Show Word Pinyin";
+    }
+  }
+
+  function toggleSentencePinyin(index) {
+    const pyEl = document.getElementById(`s-py-${index}`);
+    const btn = document.getElementById(`s-py-btn-${index}`);
+    const isHidden = pyEl.classList.contains("hidden");
+
+    if (isHidden) {
+      pyEl.classList.remove("hidden");
+      btn.innerText = "Hide Pinyin";
+    } else {
+      pyEl.classList.add("hidden");
+      btn.innerText = "Show Pinyin";
+    }
+  }
+
+  function loadCard() {
+    if (activePool.length === 0) return;
+    
+    const word = activePool[currentIndex];
+    document.getElementById("hanzi").innerText = word.hanzi;
+    
+    // Reset main word pinyin
+    const pinyinEl = document.getElementById("pinyin");
+    pinyinEl.innerText = word.pinyin;
+    pinyinEl.classList.add("hidden");
+    document.getElementById("wordPinyinBtn").innerText = "Show Word Pinyin";
+
+    document.getElementById("english").innerText = `EN: ${word.english}`;
+    document.getElementById("czech").innerText = `CZ: ${word.czech}`;
+    
+    // Render example sentences
+    const container = document.getElementById("sentencesContainer");
+    container.innerHTML = "";
+
+    word.sentences.forEach((s, idx) => {
+      const box = document.createElement("div");
+      box.className = "sentence-box";
+      
+      box.innerHTML = `
+        <div class="sentence-zh">${idx + 1}. ${s.zh}</div>
+        <div class="sentence-py hidden" id="s-py-${idx}">${s.py}</div>
+        <div class="btn-row">
+          <button class="btn-subtle" id="s-py-btn-${idx}" onclick="toggleSentencePinyin(${idx})">Show Pinyin</button>
+          <button class="btn-subtle" onclick="toggleSentenceTrans(${idx})">Show Translation</button>
+        </div>
+        <div class="sentence-trans hidden" id="s-trans-${idx}">
+          <div class="sentence-en">EN: ${s.en}</div>
+          <div class="sentence-cz">CZ: ${s.cz}</div>
+        </div>
+      `;
+      container.appendChild(box);
+    });
+    
+    document.getElementById("translation").classList.add("hidden");
+  }
+
+  function toggleAnswer() {
+    document.getElementById("translation").classList.toggle("hidden");
+  }
+
+  function toggleSentenceTrans(index) {
+    const target = document.getElementById(`s-trans-${index}`);
+    target.classList.toggle("hidden");
+  }
+
+  function nextCard() {
+    if (activePool.length === 0) return;
+
+    if (isRandomOrder) {
+      currentIndex = Math.floor(Math.random() * activePool.length);
+    } else {
+      currentIndex = (currentIndex + 1) % activePool.length;
+    }
+    
+    loadCard();
+  }
+
+  // Initialize
+  filterWords();
+  loadCard();
+</script>
+
+</body>
+</html>
