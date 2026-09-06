@@ -151,6 +151,18 @@
     button:hover { background-color: #0056b3; }
     button:active { transform: scale(0.98); }
     
+    .btn-nav {
+      background-color: #6f42c1;
+    }
+    .btn-nav:hover {
+      background-color: #593196;
+    }
+    button:disabled {
+      background-color: #ccc !important;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
     .btn-subtle {
       background-color: #6c757d;
       font-size: 0.9rem;
@@ -178,8 +190,9 @@
     
     <!-- Top Action Buttons -->
     <div class="controls-action-row">
+      <button class="btn-nav back-btn" onclick="prevCard()">← Back</button>
       <button onclick="toggleAnswer()">Show Answer</button>
-      <button onclick="nextCard()">Next Word</button>
+      <button onclick="nextCard()">Next Word →</button>
     </div>
   </div>
 
@@ -201,8 +214,9 @@
   
   <!-- Bottom Action Buttons -->
   <div class="btn-group">
+    <button class="btn-nav back-btn" onclick="prevCard()">← Back</button>
     <button onclick="toggleAnswer()">Show Answer</button>
-    <button onclick="nextCard()">Next Word</button>
+    <button onclick="nextCard()">Next Word →</button>
   </div>
 </div>
 
@@ -858,12 +872,317 @@
           cz: "Tato práce je sice náročná, ale je docela zajímavá."
         }
       ]
+    },
+    {
+      chapter: 1,
+      hanzi: "星星",
+      pinyin: "xīng xing",
+      english: "star in the sky",
+      czech: "hvězda",
+      sentences: [
+        {
+          zh: "今晚的夜空有很多星星。",
+          py: "Jīnwǎn de yèkōng yǒu hěn duō xīngxing.",
+          en: "There are many stars in the night sky tonight.",
+          cz: "Dnes večer je na noční obloze hodně hvězd."
+        },
+        {
+          zh: "我和他一起在海边数星星。",
+          py: "Wǒ hé tā yìqǐ zài hǎibiān shǔ xīngxing.",
+          en: "He and I counted stars together by the seaside.",
+          cz: "On a já jsme společně počítali hvězdy na pláži."
+        },
+        {
+          zh: "天上的星星真亮啊！",
+          py: "Tiān shàng de xīngxing zhēn liàng a!",
+          en: "The stars in the sky are really bright!",
+          cz: "Hvězdy na nebi opravdu hodně svítí!"
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "即使",
+      pinyin: "jí shǐ",
+      english: "even if / even though",
+      czech: "i když / i kdyby",
+      sentences: [
+        {
+          zh: "即使遇到困难，我们也不应该放弃。",
+          py: "Jíshǐ yùdào kùnnan, wǒmen yě bù yīnggāi fàngqì.",
+          en: "Even if we encounter difficulties, we should not give up.",
+          cz: "I kdybychom narazili na překážky, neměli bychom se vzdát."
+        },
+        {
+          zh: "即使天气不好，他也会去跑步。",
+          py: "Jíshǐ tiānqì bù hǎo, tā yě huì qù pǎobù.",
+          en: "Even if the weather is bad, he will go running.",
+          cz: "I když je špatné počasí, půjde si zaběhat."
+        },
+        {
+          zh: "即使工作很忙，也要注意身体。",
+          py: "Jíshǐ gōngzuò hěn máng, yě yào zhùyì shēntǐ.",
+          en: "Even if work is busy, pay attention to your health.",
+          cz: "I když máš moc práce, dbej na své zdraví."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "加班",
+      pinyin: "jiā bān",
+      english: "to work overtime",
+      czech: "pracovat přesčas",
+      sentences: [
+        {
+          zh: "他今天需要加班到晚上十点。",
+          py: "Tā jīntiān xūyào jiābān dào wǎnshang shí diǎn.",
+          en: "He needs to work overtime until 10 PM today.",
+          cz: "Dnes musí pracovat přesčas až do deseti do večera."
+        },
+        {
+          zh: "我最近常常加班，感觉很累。",
+          py: "Wǒ zuìjìn chángcháng jiābān, gǎnjué hěn lèi.",
+          en: "I often work overtime recently and feel very tired.",
+          cz: "Poslední dobou často pracuji přesčas a cítím se moc unavený."
+        },
+        {
+          zh: "周末公司不用加班，可以好好休息了。",
+          py: "Zhōumò gōngsī bú yòng jiābān, kěyǐ hǎohāo xiūxi le.",
+          en: "No overtime at the company this weekend, I can get a good rest.",
+          cz: "O víkendu se ve firmě nepracuje přesčas, mohu si dobře odpočinout."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "亮",
+      pinyin: "liàng",
+      english: "bright / to shine",
+      czech: "světlý / svítit",
+      sentences: [
+        {
+          zh: "房间里的灯太亮了。",
+          py: "Fángjiān lǐ de dēng tài liàng le.",
+          en: "The light in the room is too bright.",
+          cz: "Světlo v pokoji je příliš světlé / jasné."
+        },
+        {
+          zh: "天快亮了，我们该出发了。",
+          py: "Tiān kuài liàng le, wǒmen gāi chūfā le.",
+          en: "It's almost daylight, we should set off.",
+          cz: "Už se rozednívá, měli bychom vyrazit."
+        },
+        {
+          zh: "她的眼睛很亮，非常有神。",
+          py: "Tā de yǎnjing hěn liàng, fēicháng yǒu shén.",
+          en: "Her eyes are very bright and expressive.",
+          cz: "Její oči jsou velmi jasné a plné života."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "感动",
+      pinyin: "gǎn dòng",
+      english: "to be moved / touched",
+      czech: "být dojat / dojmout",
+      sentences: [
+        {
+          zh: "这部电影的故事非常感动。",
+          py: "Zhè bù diànyǐng de gùshi fēicháng gǎndòng.",
+          en: "The story of this movie is very touching.",
+          cz: "Příběh tohoto filmu je velmi dojemný."
+        },
+        {
+          zh: "听到他的话，我很受感动。",
+          py: "Tīngdào tā de huà, wǒ hěn shòu gǎndòng.",
+          en: "Hearing his words, I was deeply moved.",
+          cz: "Když jsem slyšel jeho slova, velmi mě to dojalo."
+        },
+        {
+          zh: "她被大家的关心感动得哭了。",
+          py: "Tā bèi dàjiā de guānxīn gǎndòng de kū le.",
+          en: "She was so moved by everyone's care that she cried.",
+          cz: "Péče всех ji dojaly až k slzám."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "自然",
+      pinyin: "zì rán",
+      english: "nature / natural / naturally",
+      czech: "příroda / přirozený / přirozeně",
+      sentences: [
+        {
+          zh: "我们需要保护大自然。",
+          py: "Wǒmen xūyào bǎohù dà zìrán.",
+          en: "We need to protect mother nature.",
+          cz: "Musíme chránit přírodu."
+        },
+        {
+          zh: "她的笑脸看起来很自然。",
+          py: "Tā de xiàoliǎn kàn qǐlái hěn zìrán.",
+          en: "Her smile looks very natural.",
+          cz: "Její úsměv vypadá velmi přirozeně."
+        },
+        {
+          zh: "多练习之后，你说话就会自然了。",
+          py: "Duō liànxí zhīhòu, nǐ shuōhuà jiù huì zìrán le.",
+          en: "After practicing more, your speech will become natural.",
+          cz: "Po delším procvičování bude tvůj mluvený projev přirozenější."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "原因",
+      pinyin: "yuán yīn",
+      english: "reason / cause",
+      czech: "důvod / příčina",
+      sentences: [
+        {
+          zh: "你能告诉我迟到的原因吗？",
+          py: "Nǐ néng gàosu wǒ chídào de yuányīn ma?",
+          en: "Can you tell me the reason for being late?",
+          cz: "Můžeš mi říct důvod, proč jdeš pozdě?"
+        },
+        {
+          zh: "这就是他选择离开的原因。",
+          py: "Zhè jiùshì tā xuǎnzé líkāi de yuányīn.",
+          en: "This is the reason why he chose to leave.",
+          cz: "To je ten důvod, proč se rozhodl odejít."
+        },
+        {
+          zh: "无论什么原因，都不应该打扰别人。",
+          py: "Wúlùn shénme yuányīn, dōu bù yīnggāi dǎrǎo biérén.",
+          en: "No matter the reason, one should not disturb others.",
+          cz: "Ať už je důvod jakýkoli, člověk by neměl rušit ostatní."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "互相",
+      pinyin: "hù xiāng",
+      english: "mutually / each other",
+      czech: "navzájem / jeden druhého",
+      sentences: [
+        {
+          zh: "朋友之间应该互相帮助。",
+          py: "Péngyou zhījiān yīnggāi hùxiāng bāngzhù.",
+          en: "Friends should help each other.",
+          cz: "Přátelé by si měli navzájem pomáhat."
+        },
+        {
+          zh: "两个人要互相理解，才能更好地相处。",
+          py: "Liǎng gè rén yào hùxiāng lǐjiě, cái néng gèng hǎo de xiāngchǔ.",
+          en: "Two people must understand each other to get along better.",
+          cz: "Dva lidé si musí navzájem rozumět, aby spolu lépe vycházeli."
+        },
+        {
+          zh: "我们互相学习，共同进步。",
+          py: "Wǒmen hùxiāng xuéxí, gòngtóng jìnbù.",
+          en: "We learn from each other and make progress together.",
+          cz: "Učíme se jeden od druhého a společně se zlepšujeme."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "吸引",
+      pinyin: "xī yǐn",
+      english: "to attract / to appeal to",
+      czech: "přitahovat / lákat",
+      sentences: [
+        {
+          zh: "她的幽默性格吸引了很多人。",
+          py: "Tā de yōumò xìnggé xīyǐn le hěn duō rén.",
+          en: "Her humorous personality attracted many people.",
+          cz: "Její vtipná povaha přilákala mnoho lidí."
+        },
+        {
+          zh: "这部电视剧吸引了很多观众。",
+          py: "Zhè bù diànshìjù xīyǐn le hěn duō guānzhòng.",
+          en: "This TV drama attracted a lot of viewers.",
+          cz: "Tento seriál přilákal mnoho diváků."
+        },
+        {
+          zh: "他被这个美丽的景色吸引住了。",
+          py: "Tā bèi zhè gè měilì de jǐngsè xīyǐn zhù le.",
+          en: "He was attracted by this beautiful scenery.",
+          cz: "Byl okouzlen tou krásnou scenérií."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "幽默",
+      pinyin: "yōu mò",
+      english: "humorous / humor",
+      czech: "vtipný / humor",
+      sentences: [
+        {
+          zh: "他是一个非常幽默的人，总是让人笑。",
+          py: "Tā shì yí gè fēicháng yōumò de rén, zǒngshì ràng rén xiào.",
+          en: "He is a very humorous person who always makes people laugh.",
+          cz: "Je to velmi vtipný člověk, který vždy všechny rozesměje."
+        },
+        {
+          zh: "我喜欢有幽默感的人。",
+          py: "Wǒ xǐhuan yǒu yōumògǎn de rén.",
+          en: "I like people with a sense of humor.",
+          cz: "Mám rád lidi se smyslem pro humor."
+        },
+        {
+          zh: "用幽默的方式说话能减少尴尬。",
+          py: "Yòng yōumò de fāngshì shuōhuà néng jiǎnshǎo gāngà.",
+          en: "Speaking in a humorous way can reduce embarrassment.",
+          cz: "Mluvení s humorem může zmenšit rozpaky."
+        }
+      ]
+    },
+    {
+      chapter: 1,
+      hanzi: "脾气",
+      pinyin: "pí qi",
+      english: "temper / temperament",
+      czech: "povaha / nálada / vztek",
+      sentences: [
+        {
+          zh: "他的脾气很好，很少发火。",
+          py: "Tā de píqi hěn hǎo, hěn shǎo fāhuǒ.",
+          en: "He has a very good temper and rarely gets angry.",
+          cz: "Má velmi dobrou povahu a málokdy se rozčílí."
+        },
+        {
+          zh: "两个人在一起要互相接受对方的脾气。",
+          py: "Liǎng gè rén zài yìqǐ yào hùxiāng jiēshòu duìfāng de píqi.",
+          en: "When two people are together, they must mutually accept each other's temper.",
+          cz: "Když jsou dva lidé spolu, musí si navzájem akceptovat své povahy."
+        },
+        {
+          zh: "别发脾气，有话好好说。",
+          py: "Bié fā píqi, yǒu huà hǎohāo shuō.",
+          en: "Don't lose your temper, let's talk calmly.",
+          cz: "Nerozčiluj se, promluvme si v klidu."
+        }
+      ]
     }
   ];
 
   let activePool = [...hsk4Data];
   let currentIndex = 0;
   let isRandomOrder = true;
+  let historyStack = []; // Tracks word history
+
+  function updateBackButton() {
+    const backButtons = document.querySelectorAll('.back-btn');
+    backButtons.forEach(btn => {
+      btn.disabled = historyStack.length === 0;
+    });
+  }
 
   function filterWords() {
     const selectedChapter = document.getElementById("chapterSelect").value;
@@ -873,6 +1192,8 @@
       activePool = hsk4Data.filter(word => word.chapter === parseInt(selectedChapter));
     }
     currentIndex = 0;
+    historyStack = [];
+    updateBackButton();
   }
 
   function changeChapter() {
@@ -953,6 +1274,7 @@
     });
     
     document.getElementById("translation").classList.add("hidden");
+    updateBackButton();
   }
 
   function toggleAnswer() {
@@ -967,12 +1289,23 @@
   function nextCard() {
     if (activePool.length === 0) return;
 
+    // Push current card to history before switching
+    historyStack.push(currentIndex);
+
     if (isRandomOrder) {
       currentIndex = Math.floor(Math.random() * activePool.length);
     } else {
       currentIndex = (currentIndex + 1) % activePool.length;
     }
     
+    loadCard();
+  }
+
+  function prevCard() {
+    if (historyStack.length === 0) return;
+
+    // Pop previous index from history stack
+    currentIndex = historyStack.pop();
     loadCard();
   }
 
